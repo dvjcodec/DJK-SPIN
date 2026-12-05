@@ -1,0 +1,49 @@
+units("mm")
+L = 76.2
+sc = 2.0
+dno = 1.6
+tp = 1.8
+otw = 3.95
+tul = 5.4
+yi0 = -11.4
+yi1 = 11.4
+ym = (yi0 + yi1) / 2
+Wi = yi1 - yi0
+W = Wi + 2*sc
+Hb = dno + 7.0 + 0.3
+xc = -L/2 + 12.92
+pcb = dno + 1.6
+zu = pcb + 1.68
+xd = xc - 7.6
+yd = 5.93
+ya = yi1 - 0.6
+baza = box(L, W, Hb, z0=0)
+  | bevel(vertical, 4, segs=4)
+  | bevel(bottom_rim, 0.8, segs=2)
+  | cut(box(L - 2*sc, Wi, Hb, z0=dno) | bevel(vertical, 0.8, segs=2))
+  | move(0, ym, 0)
+  | add(pipe(tul, otw, Hb - dno, z0=dno))
+  | cut(cyl(otw, 40, segs=48, z0=-5))
+  | cut(box(62, 18, 0.5, z0=-0.01) | bevel(vertical, 3, segs=3) | move(0, ym, 0))
+  | cut(box(6, 5.7, 3.9, z0=zu - 1.95), at=(-L/2, 0, 0))
+  | cut(cyl(1.95, 6, segs=32, axis=x), at=[(-L/2, -2.85, zu), (-L/2, 2.85, zu)])
+  | mat("plastik", color=(0.20, 0.72, 0.32), roughness=0.45)
+_rant = box(L - 2*sc - 0.5, Wi - 0.5, 1.2, z0=-1.2) | bevel(vertical, 0.6, segs=2)
+  | cut(box(L - 2*sc - 2.9, Wi - 2.9, 3, z0=-2) | bevel(vertical, 1.0, segs=3))
+  | move(0, ym, 0)
+  | cut(box(52, 4, 4, z0=-3), at=(0, yi1, 0))
+pokrywa = box(L, W, tp, z0=0)
+  | bevel(vertical, 4, segs=4)
+  | bevel(top_rim, 1.2, segs=4)
+  | move(0, ym, 0)
+  | add(_rant)
+  | cut(cyl(otw, 20, segs=48, z0=-5))
+  | cut(cyl(1.1, 20, segs=32, z0=-10), at=[(xd, -yd, 0), (xd, yd, 0)])
+  | cut(text3d("DJK-SPIN", height=3.6, depth=0.4), at=(21, ym, tp - 0.4))
+  | mat("plastik", color=(0.20, 0.72, 0.32), roughness=0.45)
+_xiao = box(20.96, 17.78, 1.6, z0=dno) | move(xc, 0, 0)
+_usb = box(8.05, 8.94 - 3.16, 3.16, z0=pcb + 0.1) | move(-L/2 + 8.05/2, 0, 0) | add(cyl(1.58, 8.05, segs=32, axis=x), at=[(-L/2 + 8.05/2, -2.89, pcb + 0.1 + 1.58), (-L/2 + 8.05/2, 2.89, pcb + 0.1 + 1.58)])
+_led = box(1.0, 1.0, 0.85, z0=pcb) | move(xd, yd, 0)
+_bat = box(30, 20, 4.2, z0=dno) | move(5.8 + 15, 0, 0)
+_wtyk = box(6.65, 8.25, 2.4, z0=zu - 1.2) | move(-L/2 + 6.65/2 + 0.2, 0, 0)
+_antena = box(47, 1.0, 7.0, z0=dno) | move(0, ya, 0)
